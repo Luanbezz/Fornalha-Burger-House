@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Toastify CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+    
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Seu CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Fornalha Burger House - Cardápio</title>
+</head>
+<body>
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+    <button id="btn-top" class="hidden"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- HEADER / CAPA -->
+    <header>
+        <div class="container header-content">
+            <i class="fa-solid fa-fire-burner fa-3x header-icon"></i>
+            <h1>Fornalha Burger House</h1>
+            <span class="address">Rua das Delícias, 123 - Centro</span>
+            
+            <div class="status-container" id="date-span">
+                <span class="status-open">Aberto agora!</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGAÇÃO DE CATEGORIAS -->
+    <section class="category-nav">
+        <div class="container category-scroll">
+            <button class="category-btn active" data-category="artesanais">Artesanais</button>
+            <button class="category-btn" data-category="especiais">Especiais</button>
+            <button class="category-btn" data-category="classicos">Clássicos</button>
+            <button class="category-btn" data-category="combos">Combos</button>
+            <button class="category-btn" data-category="porcoes">Porções</button>
+            <button class="category-btn" data-category="acai">Açaí</button>
+            <button class="category-btn" data-category="bebidas">Bebidas</button>
+        </div>
+    </section>
+
+    <!-- MENU PRINCIPAL -->
+    <div class="container">
+        <div id="menu-container"></div>
+    </div>
+
+    <!-- SEÇÃO DE DEPOIMENTOS (NOVO) -->
+    <section class="testimonials container">
+        <h2 class="section-title">O que dizem nossos clientes</h2>
+        <div class="menu-grid">
+            <div class="testimonial-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"O Vulcano Prime é simplesmente absurdo! Chegou super quente e a entrega foi rápida."</p>
+                <strong>- João Silva</strong>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                <p>"Melhor batata frita da cidade. Crocante e com muito cheddar. Recomendo!"</p>
+                <strong>- Maria Oliveira</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ INFORMATIVO (NOVO) -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Fornalha Burger</h3>
+                <p>O autêntico sabor da brasa, feito artesanalmente com ingredientes selecionados para você.</p>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Formas de Pagamento</h3>
+                <div class="payments">
+                    <span><i class="fa-brands fa-pix"></i> Pix</span>
+                    <span><i class="fa-regular fa-credit-card"></i> Cartão</span>
+                    <span><i class="fa-solid fa-money-bill-wave"></i> Dinheiro</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Contato</h3>
+                <p><i class="fa-solid fa-phone"></i> (81) 98421-8652</p>
+                <p><i class="fa-solid fa-envelope"></i> contato@fornalha.com</p>
+            </div>
+        </div>
+        <p class="copyright">© 2025 Fornalha Burger House - Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Espaço para não cobrir o conteúdo com o botão flutuante -->
+    <div style="height: 80px;"></div>
+
+    <!-- MODAL DE DETALHES DO PRODUTO -->
+    <div class="modal-bg" id="product-modal">
+        <div class="modal-content product-details">
+            <button class="close-btn-absolute" id="close-product-modal">
+                <i class="fa-solid fa-times"></i>
+            </button>
+
+            <img src="" alt="Imagem do produto" id="modal-img" class="modal-product-img">
+            
+            <div class="modal-info">
+                <h3 id="modal-title">Nome do Produto</h3>
+                <p id="modal-desc">Descrição detalhada...</p>
+                <p class="modal-price">Base: <span id="modal-price">R$ 0,00</span></p>
+
+                <!-- EXTRAS -->
+                <div id="adicionais-area" class="hidden">
+                    <h4>Adicionar Extras:</h4>
+                    <div id="adicionais-options" class="options-grid"></div>
+                </div>
+
+                <!-- PONTO -->
+                <div id="ponto-area" class="hidden">
+                    <h4>Ponto da carne: <span style="color:red; font-size:12px;">*Obrigatório</span></h4>
+                    <div class="ponto-options">
+                        <div class="ponto-item">
+                            <input type="radio" name="ponto" id="p-mal" value="Mal Passado">
+                            <label for="p-mal">Mal Passado (Vermelho)</label>
+                        </div>
+                        <div class="ponto-item">
+                            <input type="radio" name="ponto" id="p-aoponto" value="Ao Ponto">
+                            <label for="p-aoponto">Ao Ponto (Rosado)</label>
+                        </div>
+                        <div class="ponto-item">
+                            <input type="radio" name="ponto" id="p-bem" value="Bem Passado">
+                            <label for="p-bem">Bem Passado (Cinza)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BEBIDA -->
+                <div id="bebida-area" class="hidden">
+                    <h4>Escolha a Bebida: <span style="color:red; font-size:12px;">*Obrigatório</span></h4>
+                    <div class="ponto-options">
+                        <div class="ponto-item">
+                            <input type="radio" name="bebida" id="b-coca" value="Coca-Cola">
+                            <label for="b-coca">Coca-Cola</label>
+                        </div>
+                        <div class="ponto-item">
+                            <input type="radio" name="bebida" id="b-guarana" value="Guaraná">
+                            <label for="b-guarana">Guaraná Antarctica</label>
+                        </div>
+                        <div class="ponto-item">
+                            <input type="radio" name="bebida" id="b-cocazero" value="Coca Zero">
+                            <label for="b-cocazero">Coca-Cola Zero</label>
+                        </div>
+                        <div class="ponto-item">
+                            <input type="radio" name="bebida" id="b-fanta" value="Fanta Laranja">
+                            <label for="b-fanta">Fanta Laranja</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OBSERVAÇÃO -->
+                <div class="obs-area">
+                    <h4>Observações:</h4>
+                    <textarea id="modal-obs" rows="3" placeholder="Ex: Sem cebola, sem maionese..."></textarea>
+                </div>
+
+                <div class="modal-footer-btn">
+                    <button id="add-to-cart-modal-btn" class="add-btn-large">
+                        Adicionar ao Pedido - <span id="modal-total-btn">R$ 0,00</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CARRINHO -->
+    <div class="cart-modal-bg" id="cart-modal">
+        <div class="cart-modal">
+            <h2 class="cart-title">Seu Carrinho</h2>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-total">
+                <p>Total: <span id="cart-total">R$ 0,00</span></p>
+            </div>
+            <p class="input-label">Endereço de entrega:</p>
+            <input type="text" placeholder="Digite seu endereço completo..." id="address" class="address-input" />
+            <p class="text-warn hidden" id="address-warn">Digite seu endereço!</p>
+            <div class="cart-buttons">
+                <button id="close-modal-btn">Fechar</button>
+                <button id="checkout-btn">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+    <footer class="cart-footer">
+        <button id="cart-btn" class="cart-footer-btn">
+            (<span id="cart-count">0</span>) Ver meu carrinho
+            <i class="fa-solid fa-cart-shopping"></i>
+        </button>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
